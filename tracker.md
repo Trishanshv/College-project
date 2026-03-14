@@ -253,3 +253,27 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 2026-03-13 | Rewrote tracker as step-by-step implementation spec, updated README and project_structure.md |
 | 2026-03-13 | **Completed Phase 1:** Created `modules/llm.py` with `query_llm()` function, tested with Ollama |
 | 2026-03-13 | **Completed Phase 2:** Created `modules/classifier.py` with `classify_query()` function, all 5 test cases passing |
+
+
+---
+# Future Work
+
+The current implementation focuses on a lightweight and practical framework.
+However, several advanced research ideas could extend the system further.
+
+Possible upgrades include:
+
+• **Semantic Entropy Detection**
+  Detect hallucinations by measuring uncertainty across multiple model generations.
+
+• **Embedding Geometry Analysis**
+  Identify hallucination patterns by analyzing embedding cluster structure.
+
+• **Code Hallucination Detection**
+  Detect API misuse and project‑context errors in generated code.
+
+• **Multilingual Hallucination Detection**
+  Extend the framework to detect hallucinations across multiple languages.
+
+These improvements are inspired by the research papers included in the
+`papers/` directory.

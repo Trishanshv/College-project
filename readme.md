@@ -328,6 +328,36 @@ Signals:
 
 ---
 
+# Research Inspiration
+
+This project was inspired by several research papers studying hallucination
+detection and mitigation in Large Language Models.
+
+While TruthGuard‑Lite implements a simplified prototype due to time constraints,
+the architecture is influenced by ideas proposed in the following works.
+
+## Papers
+
+1. **Self‑Consistency based hallucination detection**
+   - Introduces methods for detecting hallucinations by generating multiple
+     responses and measuring semantic agreement.
+
+2. **Embedding Geometry Analysis of LLM Hallucinations**
+   - Explores how hallucinations can be identified through embedding space
+     structure and cluster behavior.
+
+3. **Hallucination Taxonomy in Code Generation**
+   - Studies hallucination types in code generation and proposes
+     retrieval‑augmented generation (RAG) as a mitigation strategy.
+
+These works inspired the design of the following components in this project:
+
+- Self‑consistency hallucination detection
+- Retrieval‑Augmented Generation (RAG)
+- Verification‑based reliability scoring
+
+---
+
 ## Project Status
 
 Active development — see [tracker.md](tracker.md) for the step-by-step implementation progress.
