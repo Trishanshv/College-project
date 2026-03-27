@@ -66,22 +66,22 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 **Goal:** retrieve relevant context from a local document store to ground the LLM answer.
 
 ### 3a — Document loading
-- [ ] Add 3–5 plain-text `.txt` files to `data/documents/` as a test corpus
-- [ ] Create `modules/rag.py`
-- [ ] Implement `load_documents(folder: str) -> list[str]` — reads all `.txt` files
+- [x] Add 3–5 plain-text `.txt` files to `data/documents/` as a test corpus
+- [x] Create `modules/rag.py`
+- [x] Implement `load_documents(folder: str) -> list[str]` — reads all `.txt` files
 
 ### 3b — Embedding and indexing
-- [ ] Implement `build_index(documents: list[str])` using `SentenceTransformer("all-MiniLM-L6-v2")`
+- [x] Implement `build_index(documents: list[str])` using `SentenceTransformer("all-MiniLM-L6-v2")`
   - Encode all documents
   - Build a `faiss.IndexFlatL2` index
   - Return the index and document list
 
 ### 3c — Retrieval
-- [ ] Implement `retrieve(query: str, index, documents, top_k=3) -> list[str]`
+- [x] Implement `retrieve(query: str, index, documents, top_k=3) -> list[str]`
   - Encode the query
   - Search the FAISS index for top-k results
   - Return the matching document strings
-- [ ] Test: call `retrieve("Eiffel Tower")` and confirm relevant documents appear
+- [x] Test: call `retrieve("Eiffel Tower")` and confirm relevant documents appear — **PASSED** ✓
 
 ---
 
@@ -232,7 +232,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 0 | Project setup | `[~]` in progress |
 | 1 | Ollama LLM wrapper | `[x]` complete |
 | 2 | Query classifier | `[x]` complete |
-| 3 | RAG retrieval | `[ ]` |
+| 3 | RAG retrieval | `[x]` complete |
 | 4 | Prompt builder | `[ ]` |
 | 5 | Self-consistency detector | `[ ]` |
 | 6 | Math validator | `[ ]` |
@@ -253,6 +253,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 2026-03-13 | Rewrote tracker as step-by-step implementation spec, updated README and project_structure.md |
 | 2026-03-13 | **Completed Phase 1:** Created `modules/llm.py` with `query_llm()` function, tested with Ollama |
 | 2026-03-13 | **Completed Phase 2:** Created `modules/classifier.py` with `classify_query()` function, all 5 test cases passing |
+| 2026-03-27 | **Completed Phase 3:** Created `modules/rag.py`, loaded 5 test documents, built FAISS index, verified retrieval |
 
 
 ---
