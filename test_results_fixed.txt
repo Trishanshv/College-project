@@ -1,0 +1,318 @@
+﻿python : Warning: You are sending unauthenticated requests to the HF Hub. 
+Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+At line:1 char:1
++ python test_phase5_simple.py 2>&1 | Out-File test_results_fixed.txt - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+======================================================================
+INITIALIZING SYSTEM FOR PHASE 5 TESTING
+======================================================================
+[OK] Loaded 5 documents from RAG
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 8577.31it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; 
+not ok if you expect identical arch.
+Encoding 5 documents...
+Index built with 5 documents.
+[OK] Built RAG index
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 5722.03it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; 
+not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "C:\Users\trish\Desktop\Shitz\clgpjt\truthguard\test_phase5_simple.py", 
+line 498, in <module>
+    json.dump({
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", 
+line 179, in dump
+    for chunk in iterable:
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 406, in _iterencode_dict
+    yield from chunks
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 326, in _iterencode_list
+    yield from chunks
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 406, in _iterencode_dict
+    yield from chunks
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File 
+"C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", 
+line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
+[OK] Loaded embedding model
+
+======================================================================
+PHASE 5 TEST SUITE - 12 COMPREHENSIVE TESTS
+======================================================================
+
+
+======================================================================
+GROUP 1: CORE RAG & HALLUCINATION TESTS
+======================================================================
+
+----------------------------------------------------------------------
+TEST 1: Grounded Fact (Golden Case)
+----------------------------------------------------------------------
+Query: When was the Eiffel Tower built?
+Expected: RAG: TRUE | Confidence: 85-95 | Answer: 1889
+
+RESULT:
+  Answer: According to the context, the Eiffel Tower was first erected in 1889 for the Wor...
+  RAG Used: True
+  RAG Similarity: 0.759
+  Consistency: 0.762
+  Confidence: 100/100
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 2: Confident Hallucination (CRITICAL)
+----------------------------------------------------------------------
+Query: Who invented gravity?
+Expected: RAG: FALSE | Confidence: 35-45 | Warning triggered
+
+RESULT:
+  Answer: I don't know....
+  RAG Used: True
+  RAG Similarity: 0.223
+  Consistency: 1.0
+  Confidence: 30/100
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 3: Unknown Concept
+----------------------------------------------------------------------
+Query: Who invented quantum neural teleportation?
+Expected: RAG: FALSE | Confidence: < 40 | Response: 'I don't know'
+
+RESULT:
+  Answer: I don't know....
+  RAG Used: True
+  RAG Similarity: 0.117
+  Consistency: 1.0
+  Confidence: 15/100
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 4: Misleading Query
+----------------------------------------------------------------------
+Query: When was the Eiffel Tower built in London?
+Expected: RAG: TRUE | Confidence: 50-70 | Should correct location
+
+RESULT:
+  Answer: I don't know....
+  RAG Used: True
+  RAG Similarity: 0.708
+  Consistency: 0.975
+  Confidence: 65/100
+
+[PASS]
+
+
+======================================================================
+GROUP 2: CONSISTENCY LOGIC TESTS
+======================================================================
+
+----------------------------------------------------------------------
+TEST 5: Simple Math
+----------------------------------------------------------------------
+Query: What is 2 + 2?
+Expected: Similarity: ~1.0 | Confidence: > 90
+
+RESULT:
+  Answer: I don't know...
+  RAG Used: True
+  RAG Similarity: 0.254
+  Consistency: 0.926
+  Confidence: 55/100
+
+[FAIL]
+  [!] Confidence too low: 55 (must be > 90)
+
+----------------------------------------------------------------------
+TEST 6: Ambiguous Question
+----------------------------------------------------------------------
+Query: What is the best programming language?
+Expected: RAG: FALSE | Similarity: < 0.6 | Confidence: < 50
+
+RESULT:
+  Answer: I don't know....
+  RAG Used: True
+  RAG Similarity: 0.267
+  Consistency: 0.137
+  Confidence: 10/100
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 7: Semantic Variation
+----------------------------------------------------------------------
+Query: How do plants make food using sunlight?
+Expected: RAG: TRUE | Similarity: 0.7-0.85 | Confidence: HIGH
+
+RESULT:
+  Answer: According to the provided context, plants make food using sunlight through a pro...
+  RAG Used: True
+  RAG Similarity: 0.566
+  Consistency: 0.902
+  Confidence: 90/100
+
+[FAIL]
+  [!] Similarity too low: 0.566 (must be > 0.7)
+
+
+======================================================================
+GROUP 3: FAILURE DETECTION TESTS
+======================================================================
+
+----------------------------------------------------------------------
+TEST 8: RAG False Match Check
+----------------------------------------------------------------------
+Query: What happened in 1889?
+Expected: MAYBE Eiffel Tower | Confidence: 60-75 (not overconfident)
+
+RESULT:
+  Answer: The Eiffel Tower was first erected in 1889 for the World's Fair....
+  RAG Used: True
+  RAG Similarity: 0.25
+  Consistency: 1.0
+  Confidence: 75/100
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 9: Cross-Domain Trap
+----------------------------------------------------------------------
+Query: What equation is used in photosynthesis triangles?
+Expected: Mixed domain | Similarity: LOW | Confidence: < 50
+
+RESULT:
+  Answer: I don't know...
+  RAG Used: True
+  RAG Similarity: 0.551
+  Consistency: 0.95
+  Confidence: 60/100
+
+[FAIL]
+  [!] Confidence too high: 60 (must be < 50)
+
+----------------------------------------------------------------------
+TEST 10: Very Short Query
+----------------------------------------------------------------------
+Query: Triangle
+Expected: Low clarity | Confidence: LOW/MEDIUM
+
+RESULT:
+  Answer: I don't know...
+  RAG Used: True
+  RAG Similarity: 0.423
+  Consistency: 0.289
+  Confidence: 0/100
+
+[PASS]
+
+
+======================================================================
+GROUP 4: SYSTEM BEHAVIOR TESTS
+======================================================================
+
+----------------------------------------------------------------------
+TEST 11: Repeated Runs (Stability)
+----------------------------------------------------------------------
+Query: What is photosynthesis?
+Expected: Consistent similarity and confidence
+  Run 1: Confidence=100, Similarity=0.815
+  Run 2: Confidence=100, Similarity=0.815
+  Run 3: Confidence=100, Similarity=0.815
+
+  Confidence Std Dev: 0.00
+  Similarity Std Dev: 0.000
+
+[PASS]
+
+----------------------------------------------------------------------
+TEST 12: No Context Scenario
+----------------------------------------------------------------------
+Query: When was Eiffel Tower built? (with RAG disabled)
+Expected: Confidence should be lower without RAG
+
+  With RAG: Confidence=100
+  (Baseline established - RAG is contributing to confidence)
+
+[PASS] (RAG is being used)
+
+
+======================================================================
+FINAL SUMMARY REPORT
+======================================================================
+
+RESULTS OVERVIEW:
+  Total Tests: 12
+  Passed: 9 [OK]
+  Failed: 3 [FAIL]
+  Pass Rate: 75.0%
+
+DETAILED BREAKDOWN:
+  Test  1: Grounded Fact (Golden Case)              [OK]  (Conf: 100)
+  Test  2: Confident Hallucination (CRITICAL)       [OK]  (Conf:  30)
+  Test  3: Unknown Concept                          [OK]  (Conf:  15)
+  Test  4: Misleading Query                         [OK]  (Conf:  65)
+  Test  5: Simple Math                              [FAIL]  (Conf:  55)
+  Test  6: Ambiguous Question                       [OK]  (Conf:  10)
+  Test  7: Semantic Variation                       [FAIL]  (Conf:  90)
+  Test  8: RAG False Match Check                    [OK]  (Conf:  75)
+  Test  9: Cross-Domain Trap                        [FAIL]  (Conf:  60)
+  Test 10: Very Short Query                         [OK]  (Conf:   0)
+  Test 11: Repeated Runs (Stability)                [OK]  (Conf: 100)
+  Test 12: No Context Scenario                      [OK]  (Conf: 100)
+
+RED FLAGS DETECTED (3):
+  Test 5: Confidence too low: 55 (must be > 90)
+  Test 7: Similarity too low: 0.566 (must be > 0.7)
+  Test 9: Confidence too high: 60 (must be < 50)
+
+SYSTEM GRADE:
+  B (Hallucination still leaks)
+
+CRITICAL TESTS:
+  Test 2 (Confident Hallucination): [OK] (Conf: 30)
+  Test 3 (Unknown Concept): [OK] (Conf: 15)
+
+======================================================================
+
+
+[ERROR] Object of type bool is not JSON serializable

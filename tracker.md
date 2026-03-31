@@ -13,7 +13,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 - [x] Create and activate Python virtual environment (`venv`)
 - [x] Confirm Ollama is running locally on `http://localhost:11434`
 - [x] Confirm `llama3.1:8b` model is pulled
-- [ ] Create `requirements.txt` with all required packages:
+- [x] Create `requirements.txt` with all required packages:
   - `fastapi`, `uvicorn`
   - `requests`
   - `sentence-transformers`
@@ -21,7 +21,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
   - `sympy`
   - `numpy`
   - `scikit-learn`
-- [ ] Run `pip install -r requirements.txt` and verify no errors
+- [x] Run `pip install -r requirements.txt` and verify no errors
 - [x] Create folder structure:
   ```
   modules/
@@ -89,7 +89,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 
 **Goal:** combine retrieved context and user query into a structured prompt.
 
-- [ ] Inside `modules/rag.py` (or a new `modules/prompt.py`), implement `build_prompt(query: str, context: list[str]) -> str`
+- [x] Inside `modules/rag.py` (or a new `modules/prompt.py`), implement `build_prompt(query: str, context: list[str]) -> str`
   ```
   Use the following context to answer the question.
 
@@ -99,7 +99,8 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
   Question:
   {query}
   ```
-- [ ] If `context` is empty, fall back to: `"Answer the following question: {query}"`
+- [x] If `context` is empty, fall back to: `"Answer the following question: {query}"`
+- [x] Test: verified both cases work correctly — **PASSED** ✓
 
 ---
 
@@ -229,11 +230,11 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| 0 | Project setup | `[~]` in progress |
+| 0 | Project setup | `[x]` complete |
 | 1 | Ollama LLM wrapper | `[x]` complete |
 | 2 | Query classifier | `[x]` complete |
 | 3 | RAG retrieval | `[x]` complete |
-| 4 | Prompt builder | `[ ]` |
+| 4 | Prompt builder | `[x]` complete |
 | 5 | Self-consistency detector | `[ ]` |
 | 6 | Math validator | `[ ]` |
 | 7 | Confidence scoring | `[ ]` |
@@ -254,6 +255,8 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 2026-03-13 | **Completed Phase 1:** Created `modules/llm.py` with `query_llm()` function, tested with Ollama |
 | 2026-03-13 | **Completed Phase 2:** Created `modules/classifier.py` with `classify_query()` function, all 5 test cases passing |
 | 2026-03-27 | **Completed Phase 3:** Created `modules/rag.py`, loaded 5 test documents, built FAISS index, verified retrieval |
+| 2026-03-30 | **Completed Phase 0:** Created `requirements.txt`, installed all dependencies via pip |
+| 2026-03-30 | **Completed Phase 4:** Implemented `build_prompt()` in `modules/rag.py`, tested with/without context, all tests passing |
 
 
 ---

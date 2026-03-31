@@ -1,0 +1,122 @@
+{
+  "timestamp": "2026-03-31T11:25:10.272590",
+  "summary": {
+    "total": 12,
+    "passed": 9,
+    "failed": 3,
+    "pass_rate": 75.0,
+    "grade": "B (Hallucination still leaks)",
+    "red_flags": 3,
+    "ready_for_phase5": false
+  },
+  "tests": [
+    {
+      "test": 1,
+      "name": "Grounded Fact (Golden Case)",
+      "passed": true,
+      "confidence": 100,
+      "rag_found": true,
+      "rag_similarity": 0.759,
+      "consistency": 0.762,
+      "fail_reasons": []
+    },
+    {
+      "test": 2,
+      "name": "Confident Hallucination (CRITICAL)",
+      "passed": true,
+      "confidence": 30,
+      "rag_found": true,
+      "rag_similarity": 0.223,
+      "consistency": 1.0,
+      "fail_reasons": []
+    },
+    {
+      "test": 3,
+      "name": "Unknown Concept",
+      "passed": true,
+      "confidence": 15,
+      "rag_found": true,
+      "rag_similarity": 0.117,
+      "consistency": 1.0,
+      "fail_reasons": []
+    },
+    {
+      "test": 4,
+      "name": "Misleading Query",
+      "passed": true,
+      "confidence": 65,
+      "rag_found": true,
+      "rag_similarity": 0.708,
+      "consistency": 0.975,
+      "fail_reasons": []
+    },
+    {
+      "test": 5,
+      "name": "Simple Math",
+      "passed": false,
+      "confidence": 55,
+      "rag_found": true,
+      "rag_similarity": 0.254,
+      "consistency": 0.926,
+      "fail_reasons": [
+        "Confidence too low: 55 (must be > 90)"
+      ]
+    },
+    {
+      "test": 6,
+      "name": "Ambiguous Question",
+      "passed": true,
+      "confidence": 10,
+      "rag_found": true,
+      "rag_similarity": 0.267,
+      "consistency": 0.137,
+      "fail_reasons": []
+    },
+    {
+      "test": 7,
+      "name": "Semantic Variation",
+      "passed": false,
+      "confidence": 90,
+      "rag_found": true,
+      "rag_similarity": 0.566,
+      "consistency": 0.902,
+      "fail_reasons": [
+        "Similarity too low: 0.566 (must be > 0.7)"
+      ]
+    },
+    {
+      "test": 8,
+      "name": "RAG False Match Check",
+      "passed": true,
+      "confidence": 75,
+      "rag_found": true,
+      "rag_similarity": 0.25,
+      "consistency": 1.0,
+      "fail_reasons": []
+    },
+    {
+      "test": 9,
+      "name": "Cross-Domain Trap",
+      "passed": false,
+      "confidence": 60,
+      "rag_found": true,
+      "rag_similarity": 0.551,
+      "consistency": 0.95,
+      "fail_reasons": [
+        "Confidence too high: 60 (must be < 50)"
+      ]
+    },
+    {
+      "test": 10,
+      "name": "Very Short Query",
+      "passed": true,
+      "confidence": 0,
+      "rag_found": true,
+      "rag_similarity": 0.423,
+      "consistency": 0.289,
+      "fail_reasons": []
+    },
+    {
+      "test": 11,
+      "name": "Repeated Runs (Stability)",
+      "passed": 

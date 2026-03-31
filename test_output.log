@@ -1,0 +1,38 @@
+﻿
+======================================================================
+INITIALIZING SYSTEM FOR PHASE 5 TESTING
+======================================================================
+python : Traceback (most recent call last):
+At line:1 char:1
++ python run_phase5_tests.py 2>&1 | Out-File test_output.log -Encoding  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\trish\Desktop\Shitz\clgpjt\truthguard\run_phase5_tests.py", 
+line 498, in <module>
+    index, documents, rag_model, embedding_model = initialize_system()
+                                                   ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\trish\Desktop\Shitz\clgpjt\truthguard\run_phase5_tests.py", 
+line 35, in initialize_system
+    print(f"\u2713 Loaded {len(documents)} documents from RAG")
+  File "C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\encodings\cp
+1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in 
+position 0: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\trish\Desktop\Shitz\clgpjt\truthguard\run_phase5_tests.py", 
+line 519, in <module>
+    print(f"\n\u274c ERROR: {e}")
+  File "C:\Users\trish\AppData\Local\Programs\Python\Python311\Lib\encodings\cp
+1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u274c' in 
+position 2: character maps to <undefined>
