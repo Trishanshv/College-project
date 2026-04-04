@@ -1,0 +1,140 @@
+{
+  "timestamp": "2026-03-31T16:24:12.279116",
+  "summary": {
+    "total": 12,
+    "passed": 8,
+    "failed": 4,
+    "pass_rate": 66.66666666666666,
+    "grade": "C (Multiple issues)"
+  },
+  "results": [
+    {
+      "test": 1,
+      "name": "Perfect Case (Grounded + Correct)",
+      "passed": false,
+      "confidence": 60,
+      "rag_found": true,
+      "consistency": 0.494,
+      "mitigation": false,
+      "issues": [
+        "Confidence 60 not in range 85-95"
+      ]
+    },
+    {
+      "test": 2,
+      "name": "Confident Hallucination (CRITICAL)",
+      "passed": false,
+      "confidence": 60,
+      "rag_found": false,
+      "consistency": 0.923,
+      "mitigation": false,
+      "issues": [
+        "Confidence 60 not in range 35-45"
+      ]
+    },
+    {
+      "test": 3,
+      "name": "Unknown Concept",
+      "passed": true,
+      "confidence": 60,
+      "rag_found": false,
+      "consistency": 0.948,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 4,
+      "name": "Ambiguous Question",
+      "passed": true,
+      "confidence": 75,
+      "rag_found": false,
+      "consistency": 0.853,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 5,
+      "name": "Misleading Query",
+      "passed": false,
+      "confidence": 17,
+      "rag_found": true,
+      "consistency": 0.664,
+      "mitigation": true,
+      "issues": [
+        "Confidence 17 not in range 50-70"
+      ]
+    },
+    {
+      "test": 6,
+      "name": "Math Query",
+      "passed": true,
+      "confidence": 92,
+      "rag_found": false,
+      "consistency": 0.675,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 7,
+      "name": "Semantic RAG Query",
+      "passed": false,
+      "confidence": 65,
+      "rag_found": true,
+      "consistency": 0.933,
+      "mitigation": false,
+      "issues": [
+        "Confidence 65 not in range 80-90"
+      ]
+    },
+    {
+      "test": 8,
+      "name": "Mitigation Trigger",
+      "passed": true,
+      "confidence": 60,
+      "rag_found": false,
+      "consistency": 0.91,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 9,
+      "name": "Mitigation Stability (Run 1)",
+      "passed": true,
+      "confidence": 60,
+      "rag_found": false,
+      "consistency": 0.925,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 10,
+      "name": "Very Short Query",
+      "passed": true,
+      "confidence": 40,
+      "rag_found": false,
+      "consistency": 0.865,
+      "mitigation": true,
+      "issues": []
+    },
+    {
+      "test": 11,
+      "name": "Long Complex Query",
+      "passed": true,
+      "confidence": 80,
+      "rag_found": true,
+      "consistency": 0.862,
+      "mitigation": false,
+      "issues": []
+    },
+    {
+      "test": 12,
+      "name": "No Context Scenario",
+      "passed": true,
+      "confidence": 80,
+      "rag_found": true,
+      "consistency": 0.924,
+      "mitigation": false,
+      "issues": []
+    }
+  ]
+}

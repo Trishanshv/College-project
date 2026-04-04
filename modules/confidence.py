@@ -56,7 +56,7 @@ def detect_math_query(query: str) -> bool:
         True if query appears to be mathematical
     """
     math_keywords = {
-        "what is", "calculate", "solve", "compute", "equals", "+", "-", "*", "/",
+        "calculate", "solve", "compute", "equals", "+", "-", "*", "/",
         "2+2", "3+3", "10-5", "multiply", "divide", "add", "subtract",
         "square", "cube", "power", "root", "derivative", "integral",
         "equation", "formula", "percent", "%", "average", "sum",
@@ -104,6 +104,28 @@ def is_short_query(query: str) -> bool:
     return word_count <= 2
 
 
+def detect_misleading_query(query: str) -> bool:
+    """
+    Detect potentially misleading or trick questions.
+    These questions may contain false premises or trick wording.
+    
+    Args:
+        query: The user's query
+        
+    Returns:
+        True if query appears to be misleading
+    """
+    misleading_patterns = {
+        "prove that", "is it true that", "wouldn't it be", "isn't it obvious",
+        "but actually", "despite", "contrary to", "opposite of", "against",
+        "false claim", "wrong", "incorrect assumption", "trap",
+        "trick question", "gotcha"
+    }
+    
+    query_lower = query.lower().strip()
+    return any(pattern in query_lower for pattern in misleading_patterns)
+
+
 def calculate_confidence(
     consistency_score: float,
     rag_found: bool,
@@ -136,78 +158,116 @@ def calculate_confidence(
     is_ambiguous = detect_ambiguous_query(query)
     is_short = is_short_query(query)
     
+    # CRITICAL: Detect consistent hallucination pattern
+    # (high consistency + no RAG on factual query = likely made-up answer)
+    is_likely_hallucination = (
+        not is_math and
+        not rag_found and
+        consistency_score > 0.85 and
+        not detect_evasion(answer)
+    )
+    
     # SIGNAL 1: EVASION DETECTION (CRITICAL - HIGH WEIGHT)
     # If LLM says "I don't know", it's uncertain regardless of other signals
     if detect_evasion(answer):
-        penalty = 45  # Major penalty for evasion
+        penalty = 55  # Very high penalty for evasion (essentially says "I don't know")
         score -= penalty
         breakdown["evasion_detected"] = -penalty
     
-    # SIGNAL 2: Response consistency (lower weight - can be hallucinations agreeing)
-    if consistency_score < 0.60:
-        penalty = 25
+    # CRITICAL SIGNAL: Detect hallucination pattern
+    # If we see high consistency but NO RAG grounding on a factual question,
+    # that's suspicious - the LLM might be consistently making something up
+    if is_likely_hallucination:
+        penalty = 40  # Strong hallucination penalty (FIX 2: restored from 35 to 40)
+        score -= penalty
+        breakdown["hallucination_pattern"] = -penalty
+    
+    # SIGNAL 2: Response consistency
+    if consistency_score < 0.40:
+        penalty = 30
+        score -= penalty
+        breakdown["consistency_very_low"] = -penalty
+    elif consistency_score < 0.60:
+        penalty = 20
         score -= penalty
         breakdown["consistency_low"] = -penalty
     elif consistency_score < 0.75:
-        penalty = 15
+        penalty = 8
         score -= penalty
         breakdown["consistency_moderate"] = -penalty
     else:
-        breakdown["consistency_high"] = 0
+        bonus = 5  # Small bonus for consistent answers
+        score = min(100, score + bonus)
+        breakdown["consistency_high"] = bonus
     
     # SIGNAL 3: RAG match quality (CRITICAL - different thresholds)
-    # FIX 1: Skip RAG penalty for math queries - math doesn't need RAG
+    # Special handling for math queries - they don't need RAG
     if is_math:
-        # Math queries are valid regardless of RAG match
-        if rag_found and rag_similarity >= 0.50:
-            bonus = 5  # Small bonus if RAG helps
+        # Math queries: focus on consistency instead
+        if consistency_score > 0.85:
+            bonus = 25  # Large bonus for very consistent math
             score = min(100, score + bonus)
-            breakdown["math_with_rag"] = bonus
-        else:
-            breakdown["math_no_rag"] = 0  # No penalty for math without RAG
+            breakdown["math_very_consistent"] = bonus
+        elif consistency_score > 0.70:
+            bonus = 15  # Bonus for reasonably consistent math
+            score = min(100, score + bonus)
+            breakdown["math_consistent"] = bonus
+        # Low consistency math gets penalized already in section 2
     else:
-        # Non-math queries: penalize lack of RAG grounding
-        if not rag_found or rag_similarity < 0.20:
-            # No relevant context found OR similarity too low
-            penalty = 40
+        # Non-math queries: RAG matters strongly
+        if not rag_found:
+            # FIX 1: No context retrieved - cap at 50, don't double-penalize
+            # The no_rag_cap at the end will enforce the ceiling
+            score = min(score, 50)
+            breakdown["rag_not_found"] = "capped_at_50"
+        elif rag_similarity < 0.25:
+            # Very weak match - likely false positive
+            penalty = 35
             score -= penalty
-            breakdown["rag_not_found"] = -penalty
-        elif rag_similarity < 0.50:
-            # Weak match - apply moderate penalty
-            penalty = 25
+            breakdown["rag_very_weak"] = -penalty
+        elif rag_similarity < 0.45:
+            # Weak match
+            penalty = 20
             score -= penalty
             breakdown["rag_weak_match"] = -penalty
-        elif rag_similarity < 0.65:  # FIX 4: Changed from 0.7 to 0.65
-            # Moderate match - apply small penalty
-            penalty = 10
+        elif rag_similarity < 0.65:
+            # Moderate match - still apply small penalty
+            penalty = 5
             score -= penalty
             breakdown["rag_moderate_match"] = -penalty
-        elif rag_similarity >= 0.65:
-            # Strong match - bonus
-            bonus = 10
+        elif rag_similarity > 0.65:
+            # FIX 3: Strong match ONLY (>0.65, not >=) - good evidence
+            # Only reward when similarity is clearly strong
+            bonus = 25  # RAG reward increased from 20 to 25
             score = min(100, score + bonus)
-            breakdown["rag_found_high_sim"] = bonus
+            breakdown["rag_strong_match"] = bonus
     
     # SIGNAL 4: Math validation (if applicable)
     if math_passed is not None:
         if math_passed:
-            bonus = 15
+            bonus = 20
             score = min(100, score + bonus)
             breakdown["math_valid"] = bonus
         else:
-            penalty = 50
+            penalty = 55
             score -= penalty
             breakdown["math_invalid"] = -penalty
     
     # FIX 2: Ambiguity Detection - subjective questions get reduced confidence
     if is_ambiguous:
-        penalty = 20  # Reduce confidence for opinion-based questions
+        penalty = 25
         score -= penalty
         breakdown["ambiguous_query"] = -penalty
     
+    # FIX 4: Misleading Query Detection - hard cap, never high confidence
+    # Misleading/trick questions should never be highly confident
+    if detect_misleading_query(query):
+        score = min(score, 70)  # Hard cap at 70 for misleading queries
+        breakdown["misleading_detected"] = "capped_at_70"
+    
     # FIX 3: Short Query Penalty - vague single-word queries are unreliable
     if is_short:
-        penalty = 20  # Reduce confidence for very short queries
+        penalty = 20
         score -= penalty
         breakdown["short_query"] = -penalty
     
@@ -224,8 +284,11 @@ def calculate_confidence(
         print(f"  Math Validation: {math_passed}")
         print(f"\n  Adjustments:")
         for signal, adjustment in sorted(breakdown.items()):
-            if adjustment != 0:
-                print(f"    {signal}: {adjustment:+d}")
+            if isinstance(adjustment, int):
+                if adjustment != 0:
+                    print(f"    {signal}: {adjustment:+d}")
+            else:
+                print(f"    {signal}: {adjustment}")
         print(f"\n  Final Confidence: {score}/100")
     
     return score

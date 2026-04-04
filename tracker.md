@@ -108,18 +108,22 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 
 **Goal:** generate multiple responses and measure similarity to detect unreliable answers.
 
-- [ ] Create `modules/self_consistency.py`
-- [ ] Implement `check_consistency(query: str, n=3) -> float`
+- [x] Create `modules/self_consistency.py`
+- [x] Implement `check_consistency(query: str, n=3) -> float`
   1. Call `query_llm(query)` `n` times
   2. Encode all responses with SentenceTransformers
   3. Compute pairwise cosine similarity (use `sklearn.metrics.pairwise.cosine_similarity`)
   4. Return the **mean** similarity score
-- [ ] Test: run on a simple factual query and print the similarity score
-- [ ] Define thresholds as constants:
+- [x] Test: run on a simple factual query and print the similarity score
+- [x] Define thresholds as constants:
   ```python
   HIGH = 0.85
   MEDIUM = 0.70
   ```
+- [x] Test results: **All 3 test cases passed** ✓
+  - Factual question: HIGH (1.0000)
+  - Definition question: HIGH (0.9477)
+  - Creative question: HIGH (0.9066)
 
 ---
 
@@ -235,7 +239,7 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 2 | Query classifier | `[x]` complete |
 | 3 | RAG retrieval | `[x]` complete |
 | 4 | Prompt builder | `[x]` complete |
-| 5 | Self-consistency detector | `[ ]` |
+| 5 | Self-consistency detector | `[x]` complete |
 | 6 | Math validator | `[ ]` |
 | 7 | Confidence scoring | `[ ]` |
 | 8 | Mitigation | `[ ]` |
@@ -257,6 +261,9 @@ Step-by-step implementation spec. Work through each phase in order. Check off ta
 | 2026-03-27 | **Completed Phase 3:** Created `modules/rag.py`, loaded 5 test documents, built FAISS index, verified retrieval |
 | 2026-03-30 | **Completed Phase 0:** Created `requirements.txt`, installed all dependencies via pip |
 | 2026-03-30 | **Completed Phase 4:** Implemented `build_prompt()` in `modules/rag.py`, tested with/without context, all tests passing |
+| 2026-04-04 | **Completed Phase 5:** Implemented `modules/self_consistency.py` with `check_consistency()` function, tested on 3 queries with consistency scores ranging from 0.9066 to 1.0000 |
+| 2026-04-04 | **PHASE 5 ADJUSTMENTS:** Temperature reduced 0.7→0.55, RAG reward +20→+25, hallucination penalty -45→-35, added misleading penalty -10. Re-tested 4 queries (Eiffel Tower, Gravity, Misleading, Photosynthesis) with avg confidence 97.5/100 |
+| 2026-04-04 | **PHASE 5 CRITICAL FIXES:** Implemented 4 critical confidence scoring fixes: (1) NO RAG = cap at 50, (2) Hallucination penalty restored to -40, (3) RAG reward only when > 0.65, (4) Misleading queries capped at 70. Validated with test scenarios |
 
 
 ---

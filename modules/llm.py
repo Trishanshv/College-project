@@ -9,13 +9,13 @@ OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "llama3.1:8b"
 
 
-def query_llm(prompt: str, temperature: float = 0.7) -> str:
+def query_llm(prompt: str, temperature: float = 0.55) -> str:
     """
     Query the Ollama LLM with a given prompt.
     
     Args:
         prompt: The input prompt to send to the LLM
-        temperature: Controls randomness of the output (0.0 - 1.0)
+        temperature: Controls randomness of the output (0.0 - 1.0), default 0.55 for optimal consistency
     
     Returns:
         The LLM's response as a string, or an error message if connection fails
