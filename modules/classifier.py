@@ -6,7 +6,8 @@ Query classifier module for determining query type.
 # Keyword lists for different query types
 MATH_KEYWORDS = {
     "solve", "calculate", "compute", "equation", "derivative", 
-    "integral", "simplify", "factor", "expand", "solve for"
+    "integral", "simplify", "factor", "expand", "solve for",
+    "what is"
 }
 
 FACTUAL_KEYWORDS = {
@@ -25,10 +26,28 @@ def classify_query(query: str) -> str:
     Returns:
         One of: "math", "factual", or "general"
     """
+    import re
     query_lower = query.lower().strip()
     
-    # Check for math keywords
-    for keyword in MATH_KEYWORDS:
+    # Special handling for "what is": only math if followed by numbers/operators
+    if "what is" in query_lower:
+        # Check if it contains obvious math operators or numbers
+        if re.search(r'\d+\s*[+\-*/]\s*\d+|\d+\s*\^\s*\d+|\b(x|y|z)\b', query_lower):
+            return "math"
+        # If no math operators/variables, check other keywords
+        for keyword in {"solve", "calculate", "compute", "equation", "derivative", 
+                      "integral", "simplify", "factor", "expand", "solve for"}:
+            if keyword in query_lower:
+                return "math"
+        # Check factual keywords
+        for keyword in FACTUAL_KEYWORDS:
+            if keyword in query_lower:
+                return "factual"
+        return "general"
+    
+    # Check for other math keywords
+    for keyword in {"solve", "calculate", "compute", "equation", "derivative", 
+                  "integral", "simplify", "factor", "expand", "solve for"}:
         if keyword in query_lower:
             return "math"
     

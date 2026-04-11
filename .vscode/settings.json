@@ -1,0 +1,19 @@
+{
+  "files.exclude": {
+    "**/venv": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    ".git": true,
+    ".gitignore": true,
+    "*.egg-info": true
+  },
+  "search.exclude": {
+    "**/venv": true,
+    "**/__pycache__": true,
+    "**/.git": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.python",
+    "editor.formatOnSave": true
+  }
+}
