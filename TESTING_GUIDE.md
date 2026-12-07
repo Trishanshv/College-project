@@ -1,4 +1,4 @@
-# TruthGuard-Lite: Test Execution Summary
+# Fact-Lence: Test Execution Summary
 
 **Date**: April 10, 2026  
 **Project Status**: ✅ COMPLETE & READY FOR TESTING
@@ -181,19 +181,19 @@ The Eiffel Tower was completed in 1889.
 
 ### Run Quick Demo (Recommended First)
 ```bash
-cd c:\Users\trish\Desktop\Shitz\clgpjt\truthguard
+cd path\to\College-project
 .\venv\Scripts\python.exe quick_demo.py
 ```
 
 ### Run Full Test Suite
 ```bash
-cd c:\Users\trish\Desktop\Shitz\clgpjt\truthguard
+cd path\to\College-project
 .\venv\Scripts\python.exe run_tests.py
 ```
 
 ### Run Interactive Mode
 ```bash
-cd c:\Users\trish\Desktop\Shitz\clgpjt\truthguard
+cd path\to\College-project
 .\venv\Scripts\python.exe -m main
 ```
 
@@ -265,7 +265,7 @@ VERDICT: ✅ VERY GOOD - Minor issues only.
 ## Key Files & Their Purpose
 
 ```
-truthguard/
+College-project/
 ├── main.py                          # CLI + orchestrator + format_result() + explain_confidence()
 ├── requirements.txt                 # All dependencies
 ├── run_tests.py                     # Full 5-query test suite ← USE THIS
@@ -342,4 +342,4 @@ os.environ['MKL_NUM_THREADS'] = '1'
 ---
 
 *Created: April 10, 2026*  
-*TruthGuard-Lite Hallucination Detection System*
+*Fact-Lence Hallucination Detection System*

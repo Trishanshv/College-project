@@ -12,7 +12,7 @@ def main():
     from main import initialize_truthguard, query_truthguard, format_result, explain_confidence
     
     print("\n" + "="*100)
-    print("  TRUTHGUARD-LITE: QUICK TEST")
+    print("  Fact-Lence: QUICK TEST")
     print("="*100)
     
     if len(sys.argv) > 1:

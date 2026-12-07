@@ -1,5 +1,5 @@
 """
-TRUTHGUARD-LITE: 5 FINAL QUERIES TEST
+Fact-Lence: 5 FINAL QUERIES TEST
 Tests all 5 core scenarios
 """
 
@@ -15,7 +15,7 @@ from main import initialize_truthguard, query_truthguard, format_result, explain
 
 def main():
     print("\n" + "="*100)
-    print("  TRUTHGUARD-LITE: FINAL VALIDATION TEST (5 QUERIES)")
+    print("  Fact-Lence: FINAL VALIDATION TEST (5 QUERIES)")
     print("="*100)
     
     print("\n[INIT] Initializing system...")

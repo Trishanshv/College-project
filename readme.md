@@ -1,7 +1,7 @@
-# TruthGuard-Lite
+# Fact-Lence
 
 A lightweight hallucination detection and mitigation framework for Large Language Models (LLMs).  
-TruthGuard-Lite wraps a local LLM (Ollama / Llama 3.1) with a multi-stage verification pipeline that scores answer reliability and automatically attempts to correct low-confidence responses.
+Fact-Lence wraps a local LLM (Ollama / Llama 3.1) with a multi-stage verification pipeline that scores answer reliability and automatically attempts to correct low-confidence responses.
 
 ---
 
@@ -9,7 +9,7 @@ TruthGuard-Lite wraps a local LLM (Ollama / Llama 3.1) with a multi-stage verifi
 
 Large Language Models frequently generate plausible but factually incorrect information — commonly called **hallucinations**. These errors quietly undermine the reliability of LLM-powered systems.
 
-TruthGuard-Lite is a **middleware reliability layer** that sits between the user and the LLM. It does not modify the model; instead it builds a verification pipeline *around* it to:
+Fact-Lence is a **middleware reliability layer** that sits between the user and the LLM. It does not modify the model; instead it builds a verification pipeline *around* it to:
 
 - Detect inconsistent or ungrounded responses
 - Validate mathematical answers independently
@@ -177,7 +177,7 @@ The corrected answer replaces the original before output.
 ## Expected Folder Structure
 
 ```
-truthguard/
+College-project/
 ├── main.py                    # CLI entry point
 ├── requirements.txt
 │
@@ -211,8 +211,8 @@ truthguard/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/truthguard-lite.git
-cd truthguard-lite
+git clone https://github.com/Trishanshv/College-project.git
+cd College-project
 ```
 
 ### 2. Create and activate virtual environment
@@ -333,7 +333,7 @@ Signals:
 This project was inspired by several research papers studying hallucination
 detection and mitigation in Large Language Models.
 
-While TruthGuard‑Lite implements a simplified prototype due to time constraints,
+While Fact-Lence implements a simplified prototype due to time constraints,
 the architecture is influenced by ideas proposed in the following works.
 
 ## Papers

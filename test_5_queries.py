@@ -105,7 +105,7 @@ def main():
     """Run simplified test suite"""
     
     print("\n" + "="*100)
-    print("  TRUTHGUARD-LITE: COMPREHENSIVE TEST SUITE (SIMPLIFIED)")
+    print("  Fact-Lence: COMPREHENSIVE TEST SUITE (SIMPLIFIED)")
     print("="*100)
     
     # Quick test - run just the 5 final tests

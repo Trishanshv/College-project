@@ -1,5 +1,5 @@
 """
-COMPREHENSIVE TEST SUITE FOR TRUTHGUARD-LITE
+COMPREHENSIVE TEST SUITE FOR Fact-Lence
 Tests all 14 test scenarios + final 5 queries
 """
 
@@ -17,7 +17,7 @@ def test_suite():
     """Run comprehensive test suite"""
     
     print("\n" + "="*100)
-    print("  TRUTHGUARD-LITE: COMPREHENSIVE VALIDATION TEST SUITE")
+    print("  Fact-Lence: COMPREHENSIVE VALIDATION TEST SUITE")
     print("="*100)
     
     print("\n[INIT] Initializing system...")

@@ -1,4 +1,4 @@
-# TruthGuard-Lite — Implementation Tracker
+# Fact-Lence — Implementation Tracker
 
 Step-by-step implementation spec. Work through each phase in order. Check off tasks as they are completed.
 

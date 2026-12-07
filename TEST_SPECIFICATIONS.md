@@ -1,4 +1,4 @@
-# TRUTHGUARD-LITE: COMPREHENSIVE TEST SPECIFICATIONS & RESULTS
+# Fact-Lence: COMPREHENSIVE TEST SPECIFICATIONS & RESULTS
 
 ## System Status
 
@@ -455,5 +455,5 @@ curl http://localhost:11434/api/tags
 ---
 
 Generated: April 10, 2026  
-Project: TruthGuard-Lite  
+Project: Fact-Lence
 Status: ✅ COMPLETE & READY FOR TESTING

@@ -1,5 +1,5 @@
 """
-TruthGuard-Lite: Main CLI Entry Point (Phase 9)
+Fact-Lence: Main CLI Entry Point (Phase 9)
 Complete pipeline orchestration for hallucination detection and mitigation.
 """
 
@@ -19,9 +19,9 @@ from sentence_transformers import SentenceTransformer
 
 
 def initialize_truthguard():
-    """Initialize TruthGuard system with RAG index and models"""
+    """Initialize Fact-Lence system with RAG index and models"""
     print("\n" + "="*70)
-    print("TRUTHGUARD-LITE INITIALIZATION")
+    print("Fact-Lence INITIALIZATION")
     print("="*70)
     
     # Load documents
@@ -47,7 +47,7 @@ def initialize_truthguard():
 
 def query_truthguard(question: str, system: dict, verbose: bool = False) -> dict:
     """
-    Query TruthGuard with complete pipeline.
+    Query Fact-Lence with complete pipeline.
     
     Pipeline:
     1. Classify query (math/factual/general)
@@ -62,7 +62,7 @@ def query_truthguard(question: str, system: dict, verbose: bool = False) -> dict
     
     Args:
         question: User's query
-        system: TruthGuard system dict from initialize_truthguard()
+        system: Fact-Lence system dict from initialize_truthguard()
         verbose: Print detailed breakdown
         
     Returns:
@@ -186,10 +186,10 @@ def query_truthguard(question: str, system: dict, verbose: bool = False) -> dict
 
 
 def main():
-    """Interactive CLI for TruthGuard"""
+    """Interactive CLI for Fact-Lence"""
     
     print("\n" + "="*70)
-    print("  TRUTHGUARD-LITE: Hallucination Detection & Mitigation System")
+    print("  Fact-Lence: Hallucination Detection & Mitigation System")
     print("="*70)
     
     # Initialize

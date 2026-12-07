@@ -1,5 +1,5 @@
 """
-RAG (Retrieval-Augmented Generation) module for TruthGuard.
+RAG (Retrieval-Augmented Generation) module for Fact-Lence.
 Handles document loading, embedding, indexing, and retrieval.
 """
 

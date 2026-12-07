@@ -1,5 +1,5 @@
 """
-TruthGuard modules package.
+Fact-Lence modules package.
 """
 
 from .llm import query_llm

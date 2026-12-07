@@ -1,5 +1,5 @@
 """
-END-TO-END INTEGRATION TESTS — TruthGuard Complete Pipeline
+END-TO-END INTEGRATION TESTS — Fact-Lence Complete Pipeline
 Tests the full system: Classifier → RAG → LLM → Self-Consistency → Math Validation → Confidence → Mitigation
 """
 

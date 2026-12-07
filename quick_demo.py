@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from main import initialize_truthguard, query_truthguard, format_result, explain_confidence
 
 print("\n" + "="*100)
-print("  TRUTHGUARD-LITE: QUICK DEMO TEST")
+print("  Fact-Lence: QUICK DEMO TEST")
 print("="*100)
 
 print("\n[INIT] Initializing system...")

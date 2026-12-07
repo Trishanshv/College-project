@@ -21,7 +21,7 @@ from datetime import datetime
 
 def main():
     print("\n" + "="*100)
-    print("  TRUTHGUARD-LITE: FINAL VALIDATION TEST (5 QUERIES)")
+    print("  Fact-Lence: FINAL VALIDATION TEST (5 QUERIES)")
     print("="*100)
     
     print("\n[INIT] Initializing system...")

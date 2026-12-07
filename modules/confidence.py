@@ -1,5 +1,5 @@
 """
-Confidence scoring module for TruthGuard.
+Confidence scoring module for Fact-Lence.
 Combines multiple signals:
 - Response similarity (self-consistency)
 - RAG match quality (with proper thresholds)

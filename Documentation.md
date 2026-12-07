@@ -1,4 +1,4 @@
-# TruthGuard-Lite: Complete Test Documentation
+# Fact-Lence: Complete Test Documentation
 
 **Last Updated:** April 4, 2026  
 **Status:** Phase 5 Complete with Critical Fixes
